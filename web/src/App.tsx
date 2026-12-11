@@ -238,7 +238,6 @@ export default function App() {
     { id: 'plans', label: 'Plans and pricing', group: 'Go to', keywords: 'pricing page fee', icon: <BadgeDollarSign size={15} strokeWidth={1.7} />, run: () => go('/pricing') },
     { id: 'cfo', label: 'AI CFO Copilot', group: 'Go to', keywords: 'ai cfo copilot finance health score revenue intelligence', icon: <Bot size={15} strokeWidth={1.7} />, run: () => go('/cfo') },
     { id: 'connect', label: 'Use your own Stripe sandbox', group: 'Do', keywords: 'connect keys sign in', icon: <KeyRound size={15} strokeWidth={1.7} />, run: () => setConnectOpen(true) },
-    { id: 'tour', label: 'Watch the 6 minute tour', group: 'Do', keywords: 'video tour help how', icon: <PlayCircle size={15} strokeWidth={1.7} />, run: () => setAboutOpen(true) },
     { id: 'about', label: 'What is PriceIQ?', group: 'Do', keywords: 'about help judges', icon: <Info size={15} strokeWidth={1.7} />, run: () => setAboutOpen(true) },
     { id: 'theme', label: `Switch theme to ${nextTheme}`, group: 'Do', keywords: 'dark light auto appearance', icon: <SunMoon size={15} strokeWidth={1.7} />, run: () => setTheme(nextTheme) },
     {
