@@ -261,6 +261,18 @@ export default function Analytics() {
     [accountId, syncedAt]
   )
 
+  const filteredCusts = useMemo(() => {
+    return (data?.by_customer ?? [])
+      .filter(c => custFilter === 'losing' ? c.loss
+        : custFilter === 'profitable' ? !c.loss && c.margin_pct >= target
+        : custFilter === 'at_risk' ? !c.loss && c.margin_pct < target
+        : true)
+      .sort((a, b) => {
+        const diff = (a[sortKey] as number) - (b[sortKey] as number)
+        return sortDir === 'asc' ? diff : -diff
+      })
+  }, [data?.by_customer, custFilter, sortKey, sortDir, target])
+
   const doSync = async () => {
     setSyncing(true)
     try { await api('/api/sync', { method: 'POST' }); reload(); analysis.reload(); toast('Synced') }
@@ -349,18 +361,6 @@ export default function Analytics() {
   const cost30d = last7.length ? Math.max(0, last7[last7.length-1] + costSlope*30) : 0
 
   // customer table
-  const filteredCusts = useMemo(() => {
-    return by_customer
-      .filter(c => custFilter === 'losing' ? c.loss
-        : custFilter === 'profitable' ? !c.loss && c.margin_pct >= target
-        : custFilter === 'at_risk' ? !c.loss && c.margin_pct < target
-        : true)
-      .sort((a, b) => {
-        const diff = (a[sortKey] as number) - (b[sortKey] as number)
-        return sortDir === 'asc' ? diff : -diff
-      })
-  }, [by_customer, custFilter, sortKey, sortDir, target])
-
   const sortBy = (k: SortKey) => {
     if (sortKey === k) setSortDir(d => d === 'asc' ? 'desc' : 'asc')
     else { setSortKey(k); setSortDir('desc') }
