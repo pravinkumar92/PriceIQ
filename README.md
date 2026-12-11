@@ -4,7 +4,13 @@ Pricing that follows the customer's revenue, for AI products.
 
 PriceIQ finds the customers who cost more in AI than they pay, replays your real customers under three new pricing models with Stripe's own invoice math, and switches the ones you pick. Locked guardrails block a bad switch before Stripe sees it, a crash test runs simulated customers three months ahead on test clocks, and every customer can read their next invoice line by line and question it before it is final. PriceIQ charges the same way it tells you to price: 1% of your Stripe revenue, never under $9 or over $499 a month.
 
-![PriceIQ margin page](docs/img/margin.png)
+![margin page](docs/img/margin.png)
+
+![pricing page](docs/img/pricing.png)
+
+![replay page](docs/img/replay.png)
+
+![switch page](docs/img/switch.png)
 
 **Works with**
 
