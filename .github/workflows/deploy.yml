@@ -1,9 +1,8 @@
 ﻿name: deploy
 
-# Builds the Docker image on an amd64 runner and ships it to Cloudflare Containers.
+# Builds and ships to Cloudflare Containers — requires repo secrets.
+# Run manually from GitHub Actions when secrets are configured.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -19,12 +18,11 @@ jobs:
       run:
         working-directory: deploy
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
       - run: npm ci --no-audit --no-fund
-      # the demo keys go to the Worker as secrets, through a temp file that is deleted right after
       - name: deploy
         run: |
           umask 077
