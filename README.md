@@ -126,9 +126,9 @@ Or set a cost per unit for each meter on the **Connections** page. Pricing draft
 
 ## Screens
 
-| Replay |
-|---|
-| ![replay](docs/img/replay.png) |
+| Margin | Pricing | Replay |
+|---|---|---|
+| ![margin](docs/img/margin.png) | ![pricing](docs/img/pricing.png) | ![replay](docs/img/replay.png) |
 
 On the demo business (pipwick, a fictional AI coding assistant), Stripe ran 405 invoice previews. Unified credits takes it from 47.5% to 79.0% gross margin and from 7 customers losing money to none, and the switch goes live with a paid first invoice on a test clock.
 
