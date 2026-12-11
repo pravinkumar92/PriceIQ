@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # PriceIQ
 
@@ -61,7 +61,7 @@ cd web && pnpm install && pnpm build
 cd server && cargo run --release -- serve
 ```
 
-> No keys in a file? Leave `STRIPE_SECRET_KEY` empty and paste keys in the app via **Connect Stripe**. Each browser gets its own workspace. Live keys are refused — sandbox only.
+> No keys in a file? Leave `STRIPE_SECRET_KEY` empty and paste keys in the app via **Connect Stripe**. Each browser gets its own workspace. Live keys are refused - sandbox only.
 
 ---
 
@@ -70,22 +70,22 @@ cd server && cargo run --release -- serve
 | Step | What happens |
 |---|---|
 | **1. Connections** | Imports products, prices, meters, customers and invoices from Stripe |
-| **2. Margin** | Lines up what each customer paid vs. the AI cost they created, by feature and plan — flags losses weekly |
+| **2. Margin** | Lines up what each customer paid vs. the AI cost they created, by feature and plan - flags losses weekly |
 | **3. Pricing** | Drafts three models (seat + overage, unified credits, pay per output) at your target margin. An LLM tunes and explains them inside rails that protect that margin |
 | **4. Replay** | Asks Stripe to reprice every customer, every month, under each model using invoice previews |
 | **5. Guardrails** | Checks every switch: max 50% bill increase, $2,000 cap, 30-day notice, no customers with disputes or unpaid invoices |
 | **6. Switch** | Creates prices in Stripe, moves customers at renewal via subscription schedules, caps the first bill with a credit grant |
 | **7. Crash test** | Runs 6 simulated customers 3 months ahead on Stripe test clocks. Flags any invoice that differs from the plan |
 | **8. Invoices** | Shows each customer's next invoice from Stripe preview with LLM-written plain notes per line. Customers can question a line; you answer with a credit |
-| **9. Customer emails** | Drafts one price-change email per moved customer from their own bills. PriceIQ never sends — download as `.eml` or CSV |
+| **9. Customer emails** | Drafts one price-change email per moved customer from their own bills. PriceIQ never sends - download as `.eml` or CSV |
 
 **More tools:**
 
-- **Playground** — any business in three SQL tables in your browser, no Stripe needed
-- **Weekly alert** — posts margin check to Slack: headline, gross margin, losing customers, monthly leak
-- **Local prices** — what customers abroad pay in 12 currencies, with Stripe Adaptive Pricing vs. PPP-adjusted suggestions
-- **MCP server** — Claude, ChatGPT and other MCP clients can query your margin at `/mcp`
-- **Under the hood** — every Stripe, Metronome and LLM call live, with the reason
+- **Playground** - any business in three SQL tables in your browser, no Stripe needed
+- **Weekly alert** - posts margin check to Slack: headline, gross margin, losing customers, monthly leak
+- **Local prices** - what customers abroad pay in 12 currencies, with Stripe Adaptive Pricing vs. PPP-adjusted suggestions
+- **MCP server** - Claude, ChatGPT and other MCP clients can query your margin at `/mcp`
+- **Under the hood** - every Stripe, Metronome and LLM call live, with the reason
 
 ---
 
@@ -140,7 +140,7 @@ Stripe API version `2026-10-28.endive`, called over plain HTTP from Rust.
 
 ```bash
 STRIPE_SECRET_KEY=sk_test_...        # Stripe sandbox secret key (required)
-LLM_API_KEY=gsk_...                  # Groq key — free tier at console.groq.com
+LLM_API_KEY=gsk_...                  # Groq key - free tier at console.groq.com
 LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_MODEL=openai/gpt-oss-20b
 PUBLIC_URL=http://localhost:8080
@@ -156,7 +156,7 @@ PUBLIC_URL=http://localhost:8080
 | **Revenue share** | 1% of Stripe revenue | $9 min, $499 max per month. Guardrails, switch, invoices. Crash tests $1/run |
 | **Enterprise** | from $499/mo or $4,990/yr | Slack finance context, multiple Stripe accounts, Metronome contracts, priority support |
 
-The fee is a Stripe Billing Meter + graduated tiered price — the floor and cap are Stripe rules, not PriceIQ code.
+The fee is a Stripe Billing Meter + graduated tiered price - the floor and cap are Stripe rules, not PriceIQ code.
 
 ---
 
@@ -164,9 +164,9 @@ The fee is a Stripe Billing Meter + graduated tiered price — the floor and cap
 
 - Live Stripe keys (`sk_live_`, `rk_live_`) refused at startup
 - Visitor keys live in server memory only, never on disk, dropped after 6 hours idle
-- LLM never receives customer PII — only aggregated financial figures
+- LLM never receives customer PII - only aggregated financial figures
 - All billing changes require explicit owner approval
-- `.env` is in `.gitignore` — keys are never committed
+- `.env` is in `.gitignore` - keys are never committed
 - Tokens encrypted with ChaCha20-Poly1305, stored server-side only
 
 ---
@@ -189,8 +189,8 @@ One binary serves both the API and the UI.
 ## Repo layout
 
 ```
-server/   Rust — API, Stripe client, replay engine, seed, guardrails
-web/      React + Vite + TypeScript — UI
+server/   Rust - API, Stripe client, replay engine, seed, guardrails
+web/      React + Vite + TypeScript - UI
 deploy/   Cloudflare Worker + container config
 docs/     Writeup and screenshots
 ```
