@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env bash
+#!/usr/bin/env bash
 # runs before every push and in ci: no secrets, no forbidden words, no em dashes.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
