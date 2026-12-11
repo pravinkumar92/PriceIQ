@@ -1,219 +1,112 @@
 ﻿# PriceIQ
 
-**AI Revenue Intelligence & Pricing Optimization for AI Products.**
+Pricing that follows the customer's revenue, for AI products.
 
-> Understand every customer's true cost. Optimize every pricing decision. Protect every dollar of profit.
-
-PriceIQ connects to your Stripe sandbox, reads your customers, subscriptions, invoices and AI usage, then tells you who costs more than they pay, proposes smarter pricing, replays your real customers under each new model using Stripe's own invoice math, and switches the ones you pick — safely.
+PriceIQ finds the customers who cost more in AI than they pay, replays your real customers under three new pricing models with Stripe's own invoice math, and switches the ones you pick. Locked guardrails block a bad switch before Stripe sees it, a crash test runs simulated customers three months ahead on test clocks, and every customer can read their next invoice line by line and question it before it is final. PriceIQ charges the same way it tells you to price: 1% of your Stripe revenue, never under $9 or over $499 a month.
 
 ![PriceIQ margin page](docs/img/margin.png)
 
----
+**Works with**
 
-## What PriceIQ Does
+Billing: ![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white)<br>
+AI providers: ![OpenAI](https://img.shields.io/badge/OpenAI-000000) ![Anthropic](https://img.shields.io/badge/Anthropic-191919?logo=anthropic&logoColor=white) ![OpenRouter](https://img.shields.io/badge/OpenRouter-94A3B8) ![LiteLLM](https://img.shields.io/badge/LiteLLM-0117BE)<br>
+LLM: ![Groq](https://img.shields.io/badge/Groq-F55036) ![OpenAI](https://img.shields.io/badge/OpenAI-000000)<br>
+Finance context: ![Slack](https://img.shields.io/badge/Slack-4A154B)
 
-Most AI SaaS companies bill a flat monthly fee. Some customers use almost no AI. Others run agents all day and cost you far more than they pay. The Stripe dashboard does not show this gap.
+## Try it
 
-PriceIQ finds it, fixes it, and protects you from doing it wrong.
+With Docker:
 
-**The core loop:**
+```
+cp .env.example .env                     # add a Stripe sandbox secret key and a Groq or OpenAI key
+docker compose up --build                # http://localhost:8080
+docker compose run --rm priceiq seed    # optional: a fictional AI coding assistant, 60 customers, 90 days
+```
 
-1. **Margin** — Who costs more than they pay? PriceIQ lines up 90 days of Stripe invoices and meter usage against the AI cost of every customer.
-2. **Pricing** — AI drafts three new pricing models (seat + overage, unified credits, pay per output) sized from your real unit costs, tuned by an LLM.
-3. **Replay** — Stripe prices every past month under each new model using invoice previews. Every number comes from Stripe, not from estimates.
-4. **Switch** — Five locked guardrails check every customer before anything is written to Stripe. The new price starts at their first renewal, never mid-month.
-5. **AI CFO Copilot** — Ask questions about your margin, customers and AI costs. Answers are grounded in your real Stripe data — the LLM never invents numbers.
+No keys in a file? Leave `STRIPE_SECRET_KEY` empty and paste your keys in the app with **Connect Stripe**.
 
----
+Without Docker: run `pnpm install && pnpm build` in `web/`, then `cargo run --release -- serve` in `server/`. For development, `pnpm dev` serves the UI on :5180 with the server on :8080.
 
-## Features
+## How it works
 
-### Margin Intelligence
-- Per-customer revenue vs AI cost breakdown
-- Gross margin per customer, per plan, per AI feature
-- Loss-making customer detection and weekly alerts
-- 90-day trending across three billing windows
-- Slack weekly alert with headline and leak estimate
+1. **Connections** imports your products, prices, meters, customers and invoices from Stripe.
+2. **Margin** lines up what each customer paid with the AI cost they created, by feature and by plan, and flags losses every week.
+3. **Pricing** drafts seat plus overage, unified credits and pay per output from your unit costs, at the target margin on AI usage you pick (50 to 80% on the page, 67% by default, so usage is priced at about 3x what it costs you). An LLM then tunes and explains them inside rails that keep that margin.
+4. **Replay** asks Stripe to price every customer, month and model with an invoice preview.
+5. **Guardrails** are rules the server checks before it writes anything to Stripe: the first new bill is at most 50% above the last one, no bill goes above $2,000 a month, the new price starts at the first renewal at least 30 days away, and no customer with an open dispute or an unpaid invoice is moved. A blocked customer is skipped and the block is logged with its rule.
+6. **Switch** creates the prices in Stripe, moves customers at renewal with subscription schedules, caps the first new bill with a credit grant, and shows that first bill on a test clock.
+7. **Crash test** runs six simulated customers three months ahead on two Stripe test clocks (trial, mid-month upgrade, list price change, scheduled change, coupon, cancel) and checks every invoice against what the plan says. A bill that differs is flagged with the amount it should have been.
+8. **Invoices** shows each customer's next invoice from Stripe's invoice preview, with a plain note under every line written by the LLM. A link gives the customer the same page with no app around it. They ask about a line; you answer with a credit (a negative invoice item on the subscription) before Stripe makes the invoice final, and both pages show the new total at once.
+9. **Customer emails** drafts one price change email per customer you move, from their own bills. PriceIQ never sends them: download each as an .eml draft or all of them as a CSV.
+10. **AI CFO Copilot** answers financial questions about your margin, customers and AI costs. Every answer is grounded in your real Stripe data — the LLM never invents numbers. Includes a business health score, priority actions and a profit recovery panel.
 
-### AI Pricing Proposals
-- Three model drafts: seat + overage, unified credits, pay per output
-- Sized from your real meter usage and unit costs
-- LLM-tuned inside rails that protect your target margin
-- Explained against your own pricing page and competitors
+**Playground** puts any business in three SQL tables (customers, bills, usage) in your browser. Pick a business, change it with SQL, upload your own CSV, or press **Copy for agent** to have any AI agent write one. Each change runs the same margin check and pricing drafts, without touching Stripe.
 
-### Revenue Replay
-- Stripe `create_preview` API for every customer × month × model
-- Real Stripe invoice math — discounts, taxes, meters all applied
-- FX-aware for customers billed in non-USD currencies
-- Side-by-side margin comparison across all models
+**Weekly alert** posts the weekly margin check to a Slack channel: the headline, gross margin, who loses money and the leak a month, with a link back.
 
-### Pricing Guardrails & Safe Switch
-Five rules the server checks before writing anything to Stripe:
-| Rule | Detail |
+**Local prices** shows what a customer abroad pays for each price of the recommended model, in 12 currencies.
+
+**AI Chat** — Claude, ChatGPT and other MCP clients can ask PriceIQ about your margin. The MCP server at `/mcp` speaks streamable HTTP and has five read-only tools: `margin_summary`, `losing_customers`, `replay_results`, `pricing_models` and `data_sources_coverage`.
+
+## Stripe and APIs used
+
+| Stripe | Used for |
 |---|---|
-| Max 50% first-bill increase | Ramp credit issued to cap the first month |
-| $2,000/month cap | No customer is ever moved above this |
-| 30 days notice | Switch starts at the first renewal 30+ days away |
-| Open dispute | Customer with an active dispute is never moved |
-| Unpaid invoice | Customer with an open invoice is never moved |
+| `POST /v1/invoices/create_preview` | The replay: Stripe prices past months under each model |
+| Billing Meters, `meter_events`, `event_summaries` | Usage per customer per month, and new meters for credits |
+| Products, prices (licensed, graduated tiers, metered) | The new pricing, plus licensed twins for previews |
+| Subscriptions, `subscription_schedules` | Move customers at renewal, with no mid-month change |
+| `billing/credit_grants`, `credit_balance_summary` | The first-bill guardrail, and PriceIQ's own credits |
+| `test_helpers/test_clocks` | The seed's 90 days of history, the first bill after a switch, and the crash test |
+| Coupons | Kept through previews and schedules |
+| `checkout/sessions` (subscription mode) | PriceIQ's own bill: start the subscription with a card |
+| `invoiceitems` (negative) | A credit on a customer's next invoice, after they question a line |
+| FX Quotes API | Accurate local currency pricing suggestions |
 
-### AI CFO Copilot
-- In-app financial assistant grounded in real Stripe data
-- Answers questions about margin, customers, AI costs and pricing
-- Business health score (0–100) across margin, customers, payments and trend
-- Priority action queue — what to fix first
-- Profit recovery panel — underpriced accounts, failed payments, revenue concentration risk
-- Powered by Groq (Llama) — fast, free, OpenAI-compatible
-
-### Customer Invoices
-- Next invoice preview for every active subscriber
-- LLM explains each line in plain words
-- Shareable customer link — the customer sees only their own invoice
-- Customers can ask about a line before it is finalised
-- One-click credit to adjust the invoice before Stripe charges it
-
-### Crash Test
-- Six simulated customers run three months ahead on Stripe test clocks
-- Checks every invoice against what the plan says
-- Flags any bill that differs from expected with the exact amount
-
-### Additional Tools
-- **Finance Notes** — Slack-sourced deal notes, price locks and custom deals
-- **Experiments (Playground)** — Pricing formula editor in SQL, no Stripe required
-- **Local Prices** — What a customer abroad pays in 12 currencies (Stripe Adaptive Pricing + PPP suggestion)
-- **AI Chat (MCP)** — Read-only MCP server for Claude, ChatGPT and Cursor
-
----
-
-## Stripe APIs Used
-
-| API | Used for |
-|---|---|
-| `POST /v1/invoices/create_preview` | Replay — Stripe prices past months under each new model |
-| Billing Meters + `meter_events` + `event_summaries` | Usage per customer per month |
-| Products, Prices (licensed, graduated, metered) | New pricing models |
-| Subscriptions, `subscription_schedules` | Move customers at renewal, no mid-month change |
-| `billing/credit_grants` | First-bill ramp cap |
-| `test_helpers/test_clocks` | Seed data, crash test, first-bill preview |
-| `invoiceitems` (negative) | Customer credit after a questioned line |
-| `checkout/sessions` | PriceIQ's own billing |
-| Coupons | Preserved through previews and schedules |
-| FX Quotes API | Accurate local currency pricing |
-
----
-
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
 | Backend | Rust + Axum |
 | Frontend | React + Vite + TypeScript |
 | Database | SQLite (local, per workspace) |
-| AI | Groq (Llama 3) / OpenAI-compatible |
-| Billing | Stripe (sandbox/test mode) |
+| AI / LLM | Groq (Llama) or any OpenAI-compatible API |
+| Billing | Stripe (sandbox / test mode only) |
 | Deployment | Docker + Docker Compose |
 
----
+## Whats where
 
-## Run It
+| folder | what |
+|---|---|
+| `server/` | Rust (Axum). API, Stripe client, replay engine, seed, guardrails, AI CFO |
+| `web/` | React + Vite + TypeScript. The UI |
+| `docs/` | Writeup and demo screenshots |
 
-### With Docker (recommended)
+## .env keys
 
-```bash
-cp .env.example .env
-# Add your Stripe sandbox key and LLM key to .env
-docker compose up --build
-# App at http://localhost:8080
 ```
-
-Seed the fictional demo business (pipwick — an AI coding assistant, 60 customers, 90 days):
-
-```bash
-docker compose run --rm priceiq seed
-```
-
-### .env Keys
-
-```env
 STRIPE_SECRET_KEY=sk_test_...     # Stripe sandbox secret key
-LLM_API_KEY=gsk_...               # Groq key (console.groq.com) or OpenAI key
+LLM_API_KEY=gsk_...               # Groq key (console.groq.com) — free tier available
 LLM_BASE_URL=https://api.groq.com/openai/v1
-LLM_MODEL=llama-3.3-70b-versatile
-PRICEIQ_SCOPE=app=pipwick          # scope to the demo business
+LLM_MODEL=openai/gpt-oss-20b
+PRICEIQ_SCOPE=app=pipwick         # scope to the demo business
 PUBLIC_URL=http://localhost:8080
 ```
 
-Get a free Groq key at [console.groq.com](https://console.groq.com) — 60 requests/minute free.
-
-### Without Docker
-
-```bash
-# Frontend
-cd web && pnpm install && pnpm dev   # http://localhost:5180
-
-# Backend
-cd server && cargo run -- serve      # http://localhost:8080
-```
-
----
-
-## Demo Flow
-
-After seeding, follow the six steps in the app:
-
-1. **Connections** — Stripe is connected, meters and products imported
-2. **Margin** — Check margin → see which customers are losing you money
-3. **Pricing** → Suggest pricing models → AI drafts three options
-4. **Replay** → Replay the last 90 days → see real Stripe math on each model
-5. **Switch** → Select loss-making customers → guardrails check automatically → approve
-6. **AI CFO** → Ask "Which customers are losing me money?" → grounded answer from Stripe data
-
----
+Get a free Groq key at [console.groq.com](https://console.groq.com).
 
 ## Security
 
 - Live Stripe keys (`sk_live_`, `rk_live_`) are refused at startup — sandbox only
 - Visitor keys live only in server memory, never on disk, dropped after 6 hours idle
 - LLM never receives customer PII — only aggregated financial figures
-- All billing changes require explicit approval — nothing writes to Stripe automatically
-- `.env` is in `.gitignore` — keys never committed
+- All billing changes require explicit owner approval — nothing writes to Stripe automatically
+- `.env` is in `.gitignore` — keys are never committed
 
----
+## Pricing
 
-## Project Structure
-
-```
-priceIQ/
-├── server/          # Rust + Axum backend
-│   └── src/
-│       ├── api.rs       # All HTTP routes
-│       ├── margin.rs    # Customer profitability analysis
-│       ├── pricing.rs   # AI pricing proposal generation
-│       ├── replay.rs    # Stripe invoice preview engine
-│       ├── switch.rs    # Safe subscription migration
-│       ├── guard.rs     # Five pricing guardrails
-│       ├── seed.rs      # Demo data generator
-│       └── ...
-├── web/             # React + Vite frontend
-│   └── src/
-│       ├── pages/
-│       │   ├── Margin.tsx      # Revenue vs AI cost dashboard
-│       │   ├── Models.tsx      # AI pricing proposals
-│       │   ├── Replay.tsx      # Historical replay results
-│       │   ├── Switch.tsx      # Safe customer migration
-│       │   ├── Cfo.tsx         # AI CFO Copilot
-│       │   ├── Invoices.tsx    # Customer invoice previews
-│       │   └── ...
-│       ├── styles.css      # Base design tokens
-│       ├── premium.css     # Enterprise design system
-│       └── ...
-├── Dockerfile
-├── compose.yaml
-└── .env.example
-```
+Free to find the leak. Then 1% of your Stripe revenue, $9 to $499 a month. A meter and a tiered price in Stripe do the math, so Stripe itself enforces the floor and the cap.
 
 ---
 
 Built for **Make it Count, Delhi, 12 Dec 2026**.
-
-Pricing: free to find the leak, then 1% of your Stripe revenue, $9 to $499 a month.
