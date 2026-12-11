@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+data/
+server/target/
+web/node_modules/
+web/dist/
+*.log
+.git
+deploy/

@@ -1,0 +1,22 @@
+﻿{
+  "name": "PriceIQ",
+  "version": "0.2.0",
+  "description": "A pricing guard for AI products, running on real Stripe usage. Runs the PriceIQ server on your machine.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "bin": {
+    "PriceIQ": "npm/cli.mjs"
+  },
+  "files": [
+    "npm/cli.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wicolian/PriceIQ.git"
+  },
+  "homepage": "https://PriceIQ.kelashik.workers.dev",
+  "keywords": ["stripe", "pricing", "usage-based-billing", "ai", "margin"]
+}

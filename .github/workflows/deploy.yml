@@ -1,0 +1,48 @@
+﻿name: deploy
+
+# Builds the Docker image on an amd64 runner and ships it to Cloudflare Containers.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  cloudflare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: deploy
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      # the demo keys go to the Worker as secrets, through a temp file that is deleted right after
+      - name: deploy
+        run: |
+          umask 077
+          f="$RUNNER_TEMP/secrets.json"
+          jq -n 'env | {STRIPE_DEMO_KEY, OPENAI_DEMO_KEY, METRONOME_DEMO_KEY, STRIPE_DEMO_WEBHOOK_SECRET, PRICEIQ_TOKEN_KEY, PRICEIQ_LICENCE, PRICEIQ_STRIPE_READER_APP_URL, PRICEIQ_STRIPE_SWITCH_APP_URL, PRICEIQ_SLACK_CLIENT_ID, PRICEIQ_SLACK_CLIENT_SECRET, PRICEIQ_OWNER_TOKEN} | with_entries(select(.value != null and .value != ""))' > "$f"
+          trap 'rm -f "$f"' EXIT
+          npx wrangler deploy --containers-rollout=immediate --secrets-file "$f" --var "DEPLOY_ID:${GITHUB_SHA::12}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          STRIPE_DEMO_KEY: ${{ secrets.STRIPE_DEMO_KEY }}
+          OPENAI_DEMO_KEY: ${{ secrets.OPENAI_DEMO_KEY }}
+          METRONOME_DEMO_KEY: ${{ secrets.METRONOME_DEMO_KEY }}
+          STRIPE_DEMO_WEBHOOK_SECRET: ${{ secrets.STRIPE_DEMO_WEBHOOK_SECRET }}
+          PRICEIQ_TOKEN_KEY: ${{ secrets.PRICEIQ_TOKEN_KEY }}
+          PRICEIQ_LICENCE: ${{ secrets.PRICEIQ_LICENCE }}
+          PRICEIQ_STRIPE_READER_APP_URL: ${{ secrets.PRICEIQ_STRIPE_READER_APP_URL }}
+          PRICEIQ_STRIPE_SWITCH_APP_URL: ${{ secrets.PRICEIQ_STRIPE_SWITCH_APP_URL }}
+          PRICEIQ_SLACK_CLIENT_ID: ${{ secrets.PRICEIQ_SLACK_CLIENT_ID }}
+          PRICEIQ_SLACK_CLIENT_SECRET: ${{ secrets.PRICEIQ_SLACK_CLIENT_SECRET }}
+          PRICEIQ_OWNER_TOKEN: ${{ secrets.PRICEIQ_OWNER_TOKEN }}
