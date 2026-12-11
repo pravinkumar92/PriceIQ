@@ -16,7 +16,8 @@ if echo "$files" | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then 
 # no em dashes anywhere (pattern written as a code point so this file passes too)
 if git grep -nP '\x{2014}' -- . ':!web/pnpm-lock.yaml' ':!server/Cargo.lock'; then echo "em dash found"; fail=1; fi
 # the name is PriceIQ (not pricelab, not Priceiq, not PRICEIQ)
-if git grep -nE '[Pp]rice[Ll]ab|PRICEIQ|Priceiq' -- . ':!scripts/check.sh' ':!AGENTS.md'; then echo "write it as PriceIQ"; fail=1; fi
+# exclude env var refs (PRICEIQ_*) and the brand name in env var context
+if git grep -nE '[Pp]rice[Ll]ab|PRICEIQ|Priceiq' -- . ':!scripts/check.sh' ':!AGENTS.md' | grep -vE 'PRICEIQ_[A-Z_]+'; then echo "write it as PriceIQ"; fail=1; fi
 # keep the old employer out of this repo
 if git grep -niE 'd[a]ta ?b[r]ain' -- .; then echo "forbidden word found"; fail=1; fi
 exit $fail

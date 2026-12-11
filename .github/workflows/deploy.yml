@@ -1,6 +1,6 @@
 ﻿name: deploy
 
-# Builds and ships to Cloudflare Containers — requires repo secrets.
+# Builds and ships to Cloudflare Containers - requires repo secrets.
 # Run manually from GitHub Actions when secrets are configured.
 on:
   workflow_dispatch:

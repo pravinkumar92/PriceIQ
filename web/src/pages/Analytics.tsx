@@ -420,7 +420,7 @@ export default function Analytics() {
                 <Badge cur={k.cur} prev={k.prev} invert={k.inv} />
               </div>
               <div className="kpi-value" style={{ color: k.color === 'var(--loss)' && k.cur < 0 ? 'var(--loss)' : 'var(--ink)' }}>{k.val}</div>
-              <div className="kpi-prev">prev {days}d: {typeof k.prev === 'number' ? (k.label.includes('Margin') ? pct(k.prev) : usdK(k.prev)) : '—'}</div>
+              <div className="kpi-prev">prev {days}d: {typeof k.prev === 'number' ? (k.label.includes('Margin') ? pct(k.prev) : usdK(k.prev)) : '-'}</div>
               <Spark values={k.spark} color={k.color} />
             </div>
           ))}
@@ -478,7 +478,7 @@ export default function Analytics() {
               <Legend items={[{ label: 'Margin %', color: 'var(--blue)' }, { label: `${target}% target`, color: 'var(--ink-4)', dashed: true }]} />
               <LineChart series={[{ label: 'Margin', color: 'var(--blue)', values: daily.map(d=>d.margin_pct) }]} labels={labels} money={false} norm={target} />
             </div>
-            {/* Revenue vs AI Cost — full width */}
+            {/* Revenue vs AI Cost - full width */}
             <div className="card pad" style={{ gridColumn: '1 / -1' }}>
               <div className="chart-title">Revenue vs AI Cost Comparison</div>
               <Legend items={[{ label: 'Revenue', color: 'var(--blue)' }, { label: 'AI Cost', color: 'var(--loss)' }]} />
@@ -600,7 +600,7 @@ export default function Analytics() {
           <div className="section-h">
             <div>
               <h2>Customer Profitability Intelligence</h2>
-              <p>{by_customer.length} customers — 90-day data from last Stripe sync</p>
+              <p>{by_customer.length} customers - 90-day data from last Stripe sync</p>
             </div>
             <div className="chips">
               {([
@@ -650,7 +650,7 @@ export default function Analytics() {
                     <td className="r num muted">{usd(c.cost_cents,0)}</td>
                     <td className={'r num '+(c.profit_cents<0?'loss-t':'gain-t')}>{usd(c.profit_cents,0)}</td>
                     <td className={'r num '+(c.margin_pct<target?'loss-t':c.margin_pct>=60?'gain-t':'')}>
-                      {c.revenue_cents===0?'—':pct(c.margin_pct)}
+                      {c.revenue_cents===0?'-':pct(c.margin_pct)}
                     </td>
                     <td className="r num muted">{c.tokens.toLocaleString()}</td>
                     <td>
@@ -699,7 +699,7 @@ export default function Analytics() {
         {/* Pricing Recommendations */}
         {recs.length > 0 && (
           <div className="section">
-            <div className="section-h"><div><h2>Smart Pricing Recommendations</h2><p>Target margin: {target}% — based on 90-day actual data.</p></div></div>
+            <div className="section-h"><div><h2>Smart Pricing Recommendations</h2><p>Target margin: {target}% - based on 90-day actual data.</p></div></div>
             <div className="rec-cards">
               {recs.map(c => (
                 <div className="card pad rec-card-analytics" key={c.customer}>
@@ -728,17 +728,17 @@ export default function Analytics() {
           if (daily.length >= 2) {
             const last = daily[daily.length-1], prev = daily[daily.length-2]
             if (last.revenue_cents > prev.revenue_cents) ins.push({ good: true,  text: `Revenue increased on ${last.date} (+${usd(last.revenue_cents-prev.revenue_cents,0)})` })
-            if (last.cost_cents > last.revenue_cents && last.revenue_cents > 0) ins.push({ good: false, text: `AI cost exceeded revenue on ${last.date} — ${usd(last.cost_cents-last.revenue_cents,0)} in the red` })
+            if (last.cost_cents > last.revenue_cents && last.revenue_cents > 0) ins.push({ good: false, text: `AI cost exceeded revenue on ${last.date} - ${usd(last.cost_cents-last.revenue_cents,0)} in the red` })
             if (last.cost_cents > prev.cost_cents * 1.3) ins.push({ good: false, text: `AI cost spiked on ${last.date}: +${((last.cost_cents/prev.cost_cents-1)*100).toFixed(0)}% above prior day` })
           }
           if (prev_totals.revenue_cents > 0) {
             const rg = changePct(totals.revenue_cents,prev_totals.revenue_cents)??0
             const cg = changePct(totals.cost_cents,prev_totals.cost_cents)??0
-            if (cg > rg+10) ins.push({ good: false, text: `AI cost growing ${cg.toFixed(1)}% while revenue grew only ${rg.toFixed(1)}% — margin under pressure` })
+            if (cg > rg+10) ins.push({ good: false, text: `AI cost growing ${cg.toFixed(1)}% while revenue grew only ${rg.toFixed(1)}% - margin under pressure` })
             if (rg > 10) ins.push({ good: true, text: `Strong revenue growth: +${rg.toFixed(1)}% vs the previous ${days} days` })
           }
           if (totals.margin_pct >= target) ins.push({ good: true,  text: `Gross margin ${pct(totals.margin_pct)} is above your ${target}% target` })
-          else ins.push({ good: false, text: `Gross margin ${pct(totals.margin_pct)} is below your ${target}% target — consider a price review` })
+          else ins.push({ good: false, text: `Gross margin ${pct(totals.margin_pct)} is below your ${target}% target - consider a price review` })
           if (totals.loss_customers > 0) ins.push({ good: false, text: `${totals.loss_customers} customer${totals.loss_customers>1?'s are':' is'} unprofitable` })
 
           if (!ins.length) return null

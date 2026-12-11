@@ -38,7 +38,7 @@ Without Docker: run `pnpm install && pnpm build` in `web/`, then `cargo run --re
 7. **Crash test** runs six simulated customers three months ahead on two Stripe test clocks (trial, mid-month upgrade, list price change, scheduled change, coupon, cancel) and checks every invoice against what the plan says. A bill that differs is flagged with the amount it should have been.
 8. **Invoices** shows each customer's next invoice from Stripe's invoice preview, with a plain note under every line written by the LLM. A link gives the customer the same page with no app around it. They ask about a line; you answer with a credit (a negative invoice item on the subscription) before Stripe makes the invoice final, and both pages show the new total at once.
 9. **Customer emails** drafts one price change email per customer you move, from their own bills. PriceIQ never sends them: download each as an .eml draft or all of them as a CSV.
-10. **AI CFO Copilot** answers financial questions about your margin, customers and AI costs. Every answer is grounded in your real Stripe data — the LLM never invents numbers. Includes a business health score, priority actions and a profit recovery panel.
+10. **AI CFO Copilot** answers financial questions about your margin, customers and AI costs. Every answer is grounded in your real Stripe data - the LLM never invents numbers. Includes a business health score, priority actions and a profit recovery panel.
 
 **Playground** puts any business in three SQL tables (customers, bills, usage) in your browser. Pick a business, change it with SQL, upload your own CSV, or press **Copy for agent** to have any AI agent write one. Each change runs the same margin check and pricing drafts, without touching Stripe.
 
@@ -46,7 +46,7 @@ Without Docker: run `pnpm install && pnpm build` in `web/`, then `cargo run --re
 
 **Local prices** shows what a customer abroad pays for each price of the recommended model, in 12 currencies.
 
-**AI Chat** — Claude, ChatGPT and other MCP clients can ask PriceIQ about your margin. The MCP server at `/mcp` speaks streamable HTTP and has five read-only tools: `margin_summary`, `losing_customers`, `replay_results`, `pricing_models` and `data_sources_coverage`.
+**AI Chat** - Claude, ChatGPT and other MCP clients can ask PriceIQ about your margin. The MCP server at `/mcp` speaks streamable HTTP and has five read-only tools: `margin_summary`, `losing_customers`, `replay_results`, `pricing_models` and `data_sources_coverage`.
 
 ## Stripe and APIs used
 
@@ -86,7 +86,7 @@ Without Docker: run `pnpm install && pnpm build` in `web/`, then `cargo run --re
 
 ```
 STRIPE_SECRET_KEY=sk_test_...     # Stripe sandbox secret key
-LLM_API_KEY=gsk_...               # Groq key (console.groq.com) — free tier available
+LLM_API_KEY=gsk_...               # Groq key (console.groq.com) - free tier available
 LLM_BASE_URL=https://api.groq.com/openai/v1
 LLM_MODEL=openai/gpt-oss-20b
 PRICEIQ_SCOPE=app=pipwick         # scope to the demo business
@@ -97,11 +97,11 @@ Get a free Groq key at [console.groq.com](https://console.groq.com).
 
 ## Security
 
-- Live Stripe keys (`sk_live_`, `rk_live_`) are refused at startup — sandbox only
+- Live Stripe keys (`sk_live_`, `rk_live_`) are refused at startup - sandbox only
 - Visitor keys live only in server memory, never on disk, dropped after 6 hours idle
-- LLM never receives customer PII — only aggregated financial figures
-- All billing changes require explicit owner approval — nothing writes to Stripe automatically
-- `.env` is in `.gitignore` — keys are never committed
+- LLM never receives customer PII - only aggregated financial figures
+- All billing changes require explicit owner approval - nothing writes to Stripe automatically
+- `.env` is in `.gitignore` - keys are never committed
 
 ## Pricing
 

@@ -1,7 +1,7 @@
 /**
- * AI CFO Copilot — context-aware financial assistant grounded in real Stripe data.
+ * AI CFO Copilot - context-aware financial assistant grounded in real Stripe data.
  * Answers questions about margin, customers, AI costs and pricing using gpt-4o-mini.
- * Never invents numbers — all answers are derived from /api/cfo/health data.
+ * Never invents numbers - all answers are derived from /api/cfo/health data.
  */
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -198,7 +198,7 @@ export default function Cfo() {
 
   const nav = (
     <SubNav title="AI CFO Copilot">
-      <span className="sub">Grounded in your Stripe data — never invents numbers</span>
+      <span className="sub">Grounded in your Stripe data - never invents numbers</span>
       {state?.connected && !state.demo && health && (
         <button className="btn" onClick={reload}>
           <RefreshCw size={14} strokeWidth={1.8} /> Refresh data
@@ -356,7 +356,7 @@ export default function Cfo() {
                         <td className="r num">{usd(c.billed_cents, 0)}</td>
                         <td className="r num muted">{usd(c.cost_cents, 0)}</td>
                         <td className={`r num ${c.loss ? 'loss-t' : c.margin_pct >= target ? 'gain-t' : ''}`}>
-                          {c.billed_cents === 0 ? '—' : pct(c.margin_pct)}
+                          {c.billed_cents === 0 ? '-' : pct(c.margin_pct)}
                           {c.loss && <span className="tag loss" style={{ marginLeft: 6, fontSize: 10 }}>loss</span>}
                         </td>
                       </tr>

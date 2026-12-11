@@ -2062,7 +2062,7 @@ async fn analytics_daily(W(ws): W, Query(q): Query<HashMap<String, String>>) -> 
         }
     }
 
-    // build daily cost series — single SQL query grouped by day
+    // build daily cost series - single SQL query grouped by day
     let daily_rows = ws.db.costs_daily(from, now)?;
     let mut day_cost_map: BTreeMap<i64, i64> = BTreeMap::new();
     let mut day_tokens_map: BTreeMap<i64, i64> = BTreeMap::new();
@@ -2155,11 +2155,11 @@ async fn analytics_daily(W(ws): W, Query(q): Query<HashMap<String, String>>) -> 
     })))
 }
 
-/// business health score and profit recovery — CFO copilot data
+/// business health score and profit recovery - CFO copilot data
 async fn cfo_health(W(ws): W) -> R<Value> {
     let a: Option<margin::Analysis> = ws.db.get("analysis")?;
     let Some(a) = a else {
-        return Err(bad(StatusCode::NOT_FOUND, "No analysis yet — check margin first"));
+        return Err(bad(StatusCode::NOT_FOUND, "No analysis yet - check margin first"));
     };
     let margin_score  = (a.totals.margin_pct.clamp(0.0, 80.0) / 80.0 * 40.0) as i64;
     let loss_score    = if a.totals.customers == 0 { 20i64 } else { ((1.0 - a.totals.loss_customers as f64 / a.totals.customers as f64) * 20.0) as i64 };
@@ -2173,13 +2173,13 @@ async fn cfo_health(W(ws): W) -> R<Value> {
         recovery.push(json!({ "kind": "underpriced", "customer": c.name, "customer_id": c.id, "severity": if gap > 10000 { "critical" } else { "warning" }, "description": format!("Costs ${:.0}/mo more than they pay", gap as f64 / 300.0), "recovery_cents": gap, "action": format!("Increase price to reach 67% margin") }));
     }
     for c in a.customers.iter().filter(|c| c.failed_payment && !c.loss) {
-        recovery.push(json!({ "kind": "failed_payment", "customer": c.name, "customer_id": c.id, "severity": "warning", "description": "Payment failed — revenue at risk", "recovery_cents": c.billed_cents / 3, "action": "Contact customer to update payment method" }));
+        recovery.push(json!({ "kind": "failed_payment", "customer": c.name, "customer_id": c.id, "severity": "warning", "description": "Payment failed - revenue at risk", "recovery_cents": c.billed_cents / 3, "action": "Contact customer to update payment method" }));
     }
     let total_recovery: i64 = recovery.iter().map(|r| r["recovery_cents"].as_i64().unwrap_or(0)).sum();
     let mut actions: Vec<Value> = vec![];
     if a.totals.loss_customers > 0 { actions.push(json!({ "priority": 1, "icon": "trending-down", "action": format!("Fix pricing for {} loss-making customer{}", a.totals.loss_customers, if a.totals.loss_customers == 1 { "" } else { "s" }), "value": format!("${:.0}/mo leaking", a.alarm.leak_per_month_cents as f64 / 100.0), "route": "/models" })); }
     if a.totals.failed_payments > 0 { actions.push(json!({ "priority": 2, "icon": "alert-circle", "action": format!("Recover {} failed payment{}", a.totals.failed_payments, if a.totals.failed_payments == 1 { "" } else { "s" }), "value": "Revenue at risk", "route": "/" })); }
-    if a.totals.margin_pct < 50.0 { actions.push(json!({ "priority": 3, "icon": "percent", "action": "Gross margin below 50% — review AI model costs", "value": format!("{:.1}% margin", a.totals.margin_pct), "route": "/sources" })); }
+    if a.totals.margin_pct < 50.0 { actions.push(json!({ "priority": 3, "icon": "percent", "action": "Gross margin below 50% - review AI model costs", "value": format!("{:.1}% margin", a.totals.margin_pct), "route": "/sources" })); }
     if actions.is_empty() { actions.push(json!({ "priority": 1, "icon": "check-circle", "action": "All customers are profitable", "value": format!("{:.1}% gross margin", a.totals.margin_pct), "route": "/" })); }
     Ok(Json(json!({
         "health_score": health_score, "health_label": health_label,
@@ -2198,7 +2198,7 @@ async fn cfo_health(W(ws): W) -> R<Value> {
 #[derive(Deserialize)]
 struct CfoQuestion { question: String }
 
-/// AI CFO copilot — grounded in real Stripe data, uses server LLM key with workspace fallback
+/// AI CFO copilot - grounded in real Stripe data, uses server LLM key with workspace fallback
 async fn cfo_chat(State(app): State<App>, W(ws): W, Json(req): Json<CfoQuestion>) -> R<Value> {
     let a: Option<margin::Analysis> = ws.db.get("analysis")?;
     let Some(a) = a else { return Err(bad(StatusCode::UNPROCESSABLE_ENTITY, "No analysis data yet. Run a margin check first.")); };
