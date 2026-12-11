@@ -197,20 +197,6 @@ docs/     Writeup and screenshots
 
 ---
 
-## Licence
 
-From v0.3.0, PriceIQ is source-available under the [PriceIQ License](LICENSE) — free for sandboxes, evaluation (30 days), companies under $100k revenue, and personal use. Production use on live Stripe data requires a paid licence.
-
-v0.2.0 and all commits before the licence change remain under the [MIT License](LICENSE-MIT).
-
-```bash
-priceiq licence acct_123    # check which accounts and plan a licence covers
-```
-
----
-
-<div align="center">
-
-Built for **Make it Count, Delhi — 12 Dec 2026**
 
 </div>
