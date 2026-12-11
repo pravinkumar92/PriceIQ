@@ -4,7 +4,7 @@ read this before you touch anything.
 
 PriceIQ is a pricing guard for ai products. you connect a stripe account, it reads customers, subscriptions, invoices, meter usage and the ai cost each customer burns. then it tells you who costs more than they pay, proposes 3 pricing models, replays the last 90 days of real customers under each one with stripes own invoice preview, and switches the ones you pick in one click.
 
-always lowercase: PriceIQ. in code, docs, ui, commits. never "PriceIQ" or "PriceIQ".
+Brand name: PriceIQ (capital P, capital I, capital Q). Never "priceiq", "Priceiq", "PRICEIQ" or "pricelab".
 
 ## run it
 ```
