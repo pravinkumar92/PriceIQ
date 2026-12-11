@@ -23,34 +23,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-        if: hashFiles('server/Cargo.toml') != ''
       - uses: Swatinem/rust-cache@v2
-        if: hashFiles('server/Cargo.toml') != ''
         with:
           workspaces: server
       - run: cargo build --locked
-        if: hashFiles('server/Cargo.toml') != ''
         working-directory: server
       - run: cargo test --locked
-        if: hashFiles('server/Cargo.toml') != ''
         working-directory: server
   web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        if: hashFiles('web/package.json') != ''
         with:
           version: "9"
       - uses: actions/setup-node@v4
-        if: hashFiles('web/package.json') != ''
         with:
           node-version: 24
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-        if: hashFiles('web/package.json') != ''
         working-directory: web
       - run: pnpm build
-        if: hashFiles('web/package.json') != ''
         working-directory: web
