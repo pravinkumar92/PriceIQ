@@ -2,7 +2,7 @@
 // One live instance per deploy, because visitor workspaces live in that process's memory.
 // max_instances is 5: each deploy starts a new instance and old ones sleep only after 2h, so back to back deploys need room.
 {
-  "name": "PriceIQ",
+  "name": "priceiq",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
