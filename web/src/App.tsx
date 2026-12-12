@@ -22,7 +22,7 @@ import Playground from './pages/Playground'
 import Sources from './pages/Sources'
 import Owner from './pages/Owner'
 import Cfo from './pages/Cfo'
-import About, { AboutBanner, aboutSeen, markAboutSeen, Landing, landingSeen } from './About'
+import About, { AboutBanner, aboutSeen, markAboutSeen, Landing } from './About'
 import Pitch, { markEntered, showPitch } from './Pitch'
 
 type Ctx = {
@@ -262,7 +262,7 @@ export default function App() {
   if (showLanding && path !== '/pitch') {
     return (
       <AppCtx.Provider value={{ state, refresh, go, toast: setToast, connect: () => setConnectOpen(true) }}>
-        <Landing onEnter={() => { markLandingSeen(); setShowLanding(false) }} go={(p) => { markLandingSeen(); setShowLanding(false); go(p) }} />
+        <Landing onEnter={() => { setShowLanding(false) }} go={(p) => { setShowLanding(false); go(p) }} />
         {toast && <Toast text={toast} onDone={() => setToast(null)} />}
       </AppCtx.Provider>
     )
