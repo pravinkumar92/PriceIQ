@@ -1,6 +1,6 @@
 ﻿import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { api, type AppState } from './api'
-import { Activity, ArrowRightLeft, BadgeDollarSign, Bot, Building2, Info, KeyRound, ListChecks, MessageSquare, SunMoon, ClipboardCheck, Eye, FileText, FlaskConical, History, NotebookPen, Plug, PlayCircle, Receipt, Tags, TrendingDown, X, type LucideIcon } from 'lucide-react'
+import { Activity, ArrowRightLeft, BadgeDollarSign, Bot, Building2, Info, KeyRound, ListChecks, MessageSquare, SunMoon, ClipboardCheck, Eye, FileText, FlaskConical, History, NotebookPen, Plug, Receipt, Tags, TrendingDown, X, type LucideIcon } from 'lucide-react'
 import { Toast } from './ui'
 import Nav, { type Group, type Theme } from './Nav'
 import McpSheet from './Mcp'
