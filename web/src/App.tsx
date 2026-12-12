@@ -22,7 +22,7 @@ import Playground from './pages/Playground'
 import Sources from './pages/Sources'
 import Owner from './pages/Owner'
 import Cfo from './pages/Cfo'
-import About, { AboutBanner, aboutSeen, markAboutSeen } from './About'
+import About, { AboutBanner, aboutSeen, markAboutSeen, Landing, landingSeen } from './About'
 import Pitch, { markEntered, showPitch } from './Pitch'
 
 type Ctx = {
@@ -80,6 +80,7 @@ export default function App() {
   // /connect opens the sheet (the stripe sign-in comes back there on an error)
   const [connectOpen, setConnectOpen] = useState(() => location.pathname === '/connect')
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [showLanding, setShowLanding] = useState(() => !landingSeen())
   const [aboutBar, setAboutBar] = useState(() => !aboutSeen())
   const [rail, setRail] = useState(readRail)
   const [drawer, setDrawer] = useState(false)
@@ -256,6 +257,16 @@ export default function App() {
       },
     },
   ]
+
+  // first-time visitors see the landing page
+  if (showLanding && path !== '/pitch') {
+    return (
+      <AppCtx.Provider value={{ state, refresh, go, toast: setToast, connect: () => setConnectOpen(true) }}>
+        <Landing onEnter={() => setShowLanding(false)} go={go} />
+        {toast && <Toast text={toast} onDone={() => setToast(null)} />}
+      </AppCtx.Provider>
+    )
+  }
 
   // signed-out visitors (and /pitch) get the landing page; the sign-up and sign-in sheets still open over it
   if (showPitch(path, state)) {
