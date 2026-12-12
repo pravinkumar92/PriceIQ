@@ -19,10 +19,10 @@ export function markAboutSeen() {
   try { localStorage.setItem(KEY, 'seen') } catch { }
 }
 export function landingSeen(): boolean {
-  try { return localStorage.getItem(LANDING_KEY) === 'seen' } catch { return false }
+  try { return sessionStorage.getItem(LANDING_KEY) === 'seen' } catch { return false }
 }
 export function markLandingSeen() {
-  try { localStorage.setItem(LANDING_KEY, 'seen') } catch { }
+  try { sessionStorage.setItem(LANDING_KEY, 'seen') } catch { }
 }
 
 function LeakPicture() {

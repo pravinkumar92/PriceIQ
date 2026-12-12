@@ -80,7 +80,7 @@ export default function App() {
   // /connect opens the sheet (the stripe sign-in comes back there on an error)
   const [connectOpen, setConnectOpen] = useState(() => location.pathname === '/connect')
   const [aboutOpen, setAboutOpen] = useState(false)
-  const [showLanding, setShowLanding] = useState(() => !landingSeen())
+  const [showLanding, setShowLanding] = useState(true)
   const [aboutBar, setAboutBar] = useState(() => !aboutSeen())
   const [rail, setRail] = useState(readRail)
   const [drawer, setDrawer] = useState(false)
@@ -258,11 +258,11 @@ export default function App() {
     },
   ]
 
-  // first-time visitors see the landing page
+  // first-time visitors see the landing page - takes priority over everything
   if (showLanding && path !== '/pitch') {
     return (
       <AppCtx.Provider value={{ state, refresh, go, toast: setToast, connect: () => setConnectOpen(true) }}>
-        <Landing onEnter={() => setShowLanding(false)} go={go} />
+        <Landing onEnter={() => { markLandingSeen(); setShowLanding(false) }} go={(p) => { markLandingSeen(); setShowLanding(false); go(p) }} />
         {toast && <Toast text={toast} onDone={() => setToast(null)} />}
       </AppCtx.Provider>
     )
