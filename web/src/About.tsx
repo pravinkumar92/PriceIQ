@@ -66,42 +66,8 @@ const STRIPE_PRODUCTS = [
   'Test clocks', 'Credit grants', 'Checkout', 'Adaptive Pricing', 'Stripe Apps OAuth',
 ]
 
-/* Wave background SVG */
-function WaveBg() {
-  return (
-    <div className="landing-bg">
-      <svg className="landing-wave" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="wg1" cx="80%" cy="30%" r="60%">
-            <stop offset="0%" stopColor="#f97316" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="wg2" cx="90%" cy="75%" r="55%">
-            <stop offset="0%" stopColor="#ec4899" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#ec4899" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="wg3" cx="72%" cy="52%" r="50%">
-            <stop offset="0%" stopColor="#a855f7" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#a855f7" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="wg4" cx="85%" cy="18%" r="40%">
-            <stop offset="0%" stopColor="#eab308" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#eab308" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1440" height="900" fill="#18181b" />
-        <rect width="1440" height="900" fill="url(#wg4)" />
-        <rect width="1440" height="900" fill="url(#wg1)" />
-        <rect width="1440" height="900" fill="url(#wg2)" />
-        <rect width="1440" height="900" fill="url(#wg3)" />
-        <path d="M600,0 Q950,180 1440,120 L1440,0 Z" fill="rgba(249,115,22,0.12)" />
-        <path d="M800,80 Q1150,320 1440,380 L1440,80 Z" fill="rgba(168,85,247,0.1)" />
-        <path d="M700,180 Q1080,460 1440,560 L1440,280 Z" fill="rgba(236,72,153,0.09)" />
-      </svg>
-      <div className="landing-bg-overlay" />
-    </div>
-  )
-}
+/* Wave background SVG - not needed, using bg.webp */
+function WaveBg() { return null }
 
 /* ── Full-page landing ── */
 export function Landing({ onEnter, go }: { onEnter: () => void; go: (path: string) => void }) {

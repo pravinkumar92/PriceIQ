@@ -1,38 +1,23 @@
 /* ── Landing page ── */
 .landing {
   min-height: 100dvh;
-  background: #18181b;
+  background: url('/bg.webp') center center / cover no-repeat fixed;
   color: #fff;
   font-family: var(--sans);
   position: relative;
 }
 
-/* Wave background */
+/* dark overlay so text is readable */
 .landing-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-}
-.landing-wave {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-}
-.landing-bg-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom,
-    rgba(24,24,27,0.55) 0%,
-    rgba(24,24,27,0.75) 50%,
-    rgba(24,24,27,0.92) 100%
-  );
+  background: rgba(10, 8, 20, 0.62);
 }
 
 /* All content above bg */
-.landing > * { position: relative; z-index: 1; }
-.landing-bg { z-index: 0; }
+.landing > *:not(.landing-bg) { position: relative; z-index: 1; }
 
 /* nav */
 .landing-nav {
@@ -182,14 +167,15 @@
   margin: 4px 0 0;
 }
 
-/* sections - white bg below the fold */
+/* sections - semi-transparent below the fold */
 .landing-sec {
   padding: 80px 48px;
-  background: var(--canvas);
-  color: var(--ink);
+  background: rgba(10, 8, 20, 0.82);
+  color: #fff;
+  backdrop-filter: blur(2px);
 }
 .landing-sec-alt {
-  background: var(--sheet);
+  background: rgba(20, 15, 35, 0.88);
 }
 .landing-sec-inner {
   max-width: 1100px;
@@ -201,7 +187,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: #fb923c;
   margin-bottom: 12px;
 }
 .landing-sec h2 {
@@ -210,11 +196,11 @@
   letter-spacing: -0.025em;
   line-height: 1.2;
   margin: 0 0 36px;
-  color: var(--ink);
+  color: #fff;
   max-width: 28ch;
 }
 .landing-sec p {
-  color: var(--ink-2);
+  color: rgba(255,255,255,0.6);
   font-size: 16px;
   line-height: 1.6;
   margin: 0 0 20px;
@@ -226,8 +212,8 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  background: var(--hairline);
-  border: 1px solid var(--hairline);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 16px;
   overflow: hidden;
 }
@@ -235,107 +221,90 @@
   display: flex;
   gap: 14px;
   padding: 24px;
-  background: var(--canvas);
+  background: rgba(255,255,255,0.04);
   align-items: flex-start;
   transition: background 0.15s;
 }
-.landing-feature:hover { background: var(--inset); }
-.landing-sec-alt .landing-feature { background: var(--sheet); }
-.landing-sec-alt .landing-feature:hover { background: var(--inset); }
+.landing-feature:hover { background: rgba(255,255,255,0.08); }
+.landing-sec-alt .landing-feature { background: rgba(255,255,255,0.03); }
+.landing-sec-alt .landing-feature:hover { background: rgba(255,255,255,0.07); }
 .landing-feature-icon {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--blue-wash);
-  color: var(--blue);
+  width: 40px; height: 40px; min-width: 40px;
+  border-radius: 10px; display: grid; place-items: center;
+  background: rgba(251,146,60,0.15); color: #fb923c;
 }
-.landing-feature b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-.landing-feature span { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+.landing-feature b { display: block; font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.landing-feature span { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
 
 /* steps */
 .landing-steps {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2px;
-  background: var(--hairline);
-  border: 1px solid var(--hairline);
-  border-radius: 16px;
-  overflow: hidden;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 2px; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden;
 }
 .landing-step {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 24px 20px;
-  background: var(--sheet);
-  font-size: 13px;
-  color: var(--ink-3);
-  line-height: 1.45;
-  transition: background 0.15s;
+  display: flex; flex-direction: column; gap: 8px; padding: 24px 20px;
+  background: rgba(255,255,255,0.04); font-size: 13px;
+  color: rgba(255,255,255,0.5); line-height: 1.45; transition: background 0.15s;
 }
-.landing-step:hover { background: var(--inset); }
+.landing-step:hover { background: rgba(255,255,255,0.08); }
 .landing-step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .landing-step-icon {
   width: 36px; height: 36px; border-radius: 10px;
   display: grid; place-items: center;
-  background: var(--blue-wash); color: var(--blue); flex: none;
+  background: rgba(251,146,60,0.15); color: #fb923c; flex: none;
 }
-.landing-step-n { font-size: 11px; font-weight: 700; color: var(--ink-4); letter-spacing: 0.04em; }
-.landing-step b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.landing-step-n { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+.landing-step b { font-size: 14px; font-weight: 600; color: #fff; }
 
 /* stripe + works with */
 .landing-stripe-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
 .landing-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
 .landing-pills span {
   font-size: 12px; padding: 5px 12px; border-radius: 999px;
-  border: 1px solid var(--hairline); color: var(--ink-2); background: var(--inset);
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05);
+  transition: all 0.15s;
 }
-.landing-pills span:hover { border-color: var(--blue); background: var(--blue-wash); color: var(--blue); }
+.landing-pills span:hover { border-color: #fb923c; color: #fb923c; background: rgba(251,146,60,0.1); }
 
 /* judging */
 .landing-judging { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .landing-judge-card {
   display: flex; gap: 12px; padding: 24px;
-  background: var(--canvas); border: 1px solid var(--hairline); border-radius: 14px;
-  align-items: flex-start;
-  transition: box-shadow 0.15s, transform 0.15s;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
+  align-items: flex-start; transition: background 0.15s, border-color 0.15s;
 }
-.landing-judge-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.landing-judge-card > svg { color: var(--gain); flex: none; margin-top: 2px; }
-.landing-judge-card b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-.landing-judge-card span { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.landing-judge-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.18); }
+.landing-judge-card > svg { color: #4ade80; flex: none; margin-top: 2px; }
+.landing-judge-card b { display: block; font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.landing-judge-card span { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5; }
 
 /* pricing */
 .landing-pricing-sec { text-align: center; }
 .landing-pricing-sec h2 { margin-left: auto; margin-right: auto; }
 .landing-pricing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 860px; margin: 0 auto; }
 .landing-pricing-card {
-  display: flex; flex-direction: column; gap: 8px;
-  padding: 28px 24px; border: 1px solid var(--hairline); border-radius: 16px;
-  background: var(--sheet); text-align: left;
-  transition: box-shadow 0.15s, transform 0.15s;
+  display: flex; flex-direction: column; gap: 8px; padding: 28px 24px;
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+  background: rgba(255,255,255,0.05); text-align: left; transition: all 0.15s;
 }
-.landing-pricing-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-.landing-pricing-card.featured { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
-.landing-pricing-card b { font-size: 14px; font-weight: 600; color: var(--ink); }
-.landing-price { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
-.landing-pricing-card span:last-child { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.landing-pricing-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-2px); }
+.landing-pricing-card.featured { border-color: #fb923c; background: rgba(251,146,60,0.08); }
+.landing-pricing-card b { font-size: 14px; font-weight: 600; color: #fff; }
+.landing-price { font-size: 24px; font-weight: 700; letter-spacing: -0.025em; color: #fff; }
+.landing-pricing-card span:last-child { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
 
 /* CTA */
-.landing-cta-sec { padding: 80px 48px; background: var(--blue-wash); border-top: 1px solid color-mix(in srgb, var(--blue) 20%, transparent); }
+.landing-cta-sec { padding: 80px 48px; background: rgba(251,146,60,0.08); border-top: 1px solid rgba(251,146,60,0.2); }
 .landing-cta-inner { text-align: center; }
-.landing-cta-inner h2 { margin-left: auto; margin-right: auto; color: var(--ink); }
-.landing-cta-inner > p { color: var(--ink-2); margin: 0 auto 28px; }
+.landing-cta-inner h2 { margin-left: auto; margin-right: auto; color: #fff; }
+.landing-cta-inner > p { color: rgba(255,255,255,0.6); margin: 0 auto 28px; }
 .landing-cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
-.landing-card-note { font-size: 13px; color: var(--ink-3); margin: 0 !important; }
-.landing-card-note code { font-family: var(--mono); background: var(--inset); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--hairline); }
+.landing-card-note { font-size: 13px; color: rgba(255,255,255,0.4); margin: 0 !important; }
+.landing-card-note code { font-family: var(--mono); background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.12); }
 
 /* footer */
-.landing-footer { padding: 24px 48px; border-top: 1px solid var(--hairline); background: var(--sheet); font-size: 13px; color: var(--ink-3); text-align: center; }
+.landing-footer { padding: 24px 48px; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(10,8,20,0.9); font-size: 13px; color: rgba(255,255,255,0.3); text-align: center; }
 
 /* responsive */
 @media (max-width: 900px) {
