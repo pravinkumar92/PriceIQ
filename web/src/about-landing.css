@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   PRICEIQ LANDING PAGE — Premium dark glass design
+   PriceIQ landing page - premium dark glass design
    ═══════════════════════════════════════════════════════════ */
 
 .landing {
@@ -11,7 +11,7 @@
   position: relative;
 }
 
-/* Strong dark overlay — left side darker since bg is light there */
+/* Strong dark overlay - left side darker since bg is light there */
 .landing-bg {
   position: fixed;
   inset: 0;
