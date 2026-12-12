@@ -90,9 +90,9 @@ export function Landing({ onEnter, go }: { onEnter: () => void; go: (path: strin
       {/* nav */}
       <header className="landing-nav">
         <span className="landing-logo">PriceIQ</span>
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+        <div className="landing-nav-right">
           <button className="btn landing-cta-sec" onClick={() => jump('/')}>Live demo</button>
-          <button className="btn primary" onClick={handleEnter}>
+          <button className="btn primary landing-cta" onClick={handleEnter}>
             Get started <ArrowRight size={15} strokeWidth={1.7} />
           </button>
         </div>
