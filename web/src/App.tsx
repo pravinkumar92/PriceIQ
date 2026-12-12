@@ -48,9 +48,9 @@ const steps: { path: string; label: string; icon: LucideIcon; done: (s: AppState
 function readTheme(): Theme {
   try {
     const t = localStorage.getItem('PriceIQ-theme')
-    return t === 'light' || t === 'dark' ? t : 'auto'
+    return t === 'light' || t === 'dark' ? t : 'dark'
   } catch {
-    return 'auto'
+    return 'dark'
   }
 }
 function readRail(): boolean {
